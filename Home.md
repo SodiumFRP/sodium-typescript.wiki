@@ -4,8 +4,8 @@ FRP is a (provably) composable, stream-based alternative to callbacks that solve
 
 1. [Introduction](Introduction)
 
-1. [Getting started](Getting_started)
+1. [Getting started](Getting started)
 
 1. [Tutorial](Tutorial)
 
-1. [Sodium API](Sodium_API)
+1. [Sodium API](Sodium API)
