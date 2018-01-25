@@ -61,11 +61,13 @@ The answer to that is - _no_, it won't. The value of `out` in that example will 
 
 The reason is that there's nothing prompting `cOriginal` (the top-level cell) to change, and so it continues to see the static `data` structure as it originally existed. In the first example this is a non-issue, because the original data structure is just a pure Cell - which by definition represents a changing value.
 
-Although it seems like we get a `Cell<Cell<number>>` in the end via a map, we're really skipping over the fact that the second Cell is underneath a static object.
+Although it seems like we get a `Cell<Cell<number>>` in the second example via a map, we're really skipping over the fact that the second Cell is really underneath a static object, so we're just getting that original Cell which was never updated.
 
-In other words, it's misleading in this case because _it's really seeing the old Cell - not the old value in the same changing Cell._
+In other words, it's misleading in this case because _it's really seeing the old Cell - not the old value in the same changing Cell._ That's an important distinction to internalize :)
 
-So, if you avoided the temptation to scroll down to the second unit test linked above - here is a solution where we have the same initial setup of `Cell<{cValue: <Cell<number>}>`, though it shifts things around a bit differently to get the desired outcome:
+So, what can we do in this case - we want our update and we want it ~now~ at some arbitrary point in continuous time!
+
+The second unit test linked above has a solution. By lifting `cOffset` into `cOriginal` right away, we cause cause the inner `cValue` to be a new one on each change:
 
 ```
 interface Data {
@@ -77,12 +79,14 @@ const sOffset = new StreamSink<number>();
 const cOffset = sOffset.hold(0);
 
 const cTotal = cOriginal.lift(cOffset, (data, offset) => {
-    return data.cValue.map(value => value + offset)
+    return {
+        cValue: data.cValue.map(value => value + offset)
+    }
 })
 
-const cFinal = Cell.switchC(cTotal);
+const cFinal = Cell.switchC(cTotal.map(data => data.cValue));
 
-cFinal.listen(value => {
+const kill = cFinal.listen(value => {
     out.push(value);
 });
 
