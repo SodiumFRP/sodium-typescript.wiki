@@ -26,8 +26,7 @@ expect(out).toEqual([1, 3, 5]);
 
 The final result of this is as expected - changing the inner value of a Cell<Cell<number>> and switching on the top level Cell will give a Cell of the changing value.
 
-But what if we adapt this slightly so that it's not a `Cell<Cell<number>>` but rather `Cell<{cValue:
- <Cell<number>}>`
+But what if we adapt this slightly so that it's not a `Cell<Cell<number>>` but rather `Cell<{cValue <Cell<number>}>`?
 
 If we take the same basic approach and map that top-level cell, to get our data struct - where the new data struct is now presumably with an updated `cValue`, will the changes propogate up? Specifically, this code:
 
