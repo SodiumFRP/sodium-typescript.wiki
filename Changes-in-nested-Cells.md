@@ -65,7 +65,7 @@ Although it seems like we get a `Cell<Cell<number>>` in the end via a map, we're
 
 In other words, it's misleading in this case because _it's really seeing the old Cell - not the old value in the same changing Cell._
 
-So, if you avoided the temptation to scroll down to the second unit test linked above - here is a solution where we have the same setup of `Cell<{cValue: <Cell<number>}>`. We only need to move the changing `cOffset` Cell up a level so that changes there will cause `cTotal` to change as well:
+So, if you avoided the temptation to scroll down to the second unit test linked above - here is a solution where we have the same initial setup of `Cell<{cValue: <Cell<number>}>`, though it shifts things around a bit differently to get the desired outcome:
 
 ```
 interface Data {
