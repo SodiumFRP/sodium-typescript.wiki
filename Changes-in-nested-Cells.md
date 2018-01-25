@@ -67,7 +67,7 @@ In other words, _it's really seeing the old Cell - not the old value in the same
 
 So, what can we do in this case - we want our update and we want it ~now~ at some arbitrary point in continuous time!
 
-The second unit test linked above has a solution. By lifting `cOffset` into `cOriginal` right away, we cause the inner `cValue` to be updated upon change:
+The second unit test linked above has a solution. By lifting `cOffset` into `cOriginal` right away, we cause the inner `cValue` to be swapped to a new one upon change:
 
 ```
 interface Data {
