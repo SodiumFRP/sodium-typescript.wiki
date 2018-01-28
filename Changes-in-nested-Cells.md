@@ -1,4 +1,4 @@
-##NOTE
+#NOTE
 
 ## This article is currently incorrect. The results are accurate but the reasons why are not. It will be updated soon.
 
