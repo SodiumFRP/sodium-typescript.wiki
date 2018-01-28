@@ -1,3 +1,7 @@
+##NOTE
+
+## This article is currently incorrect. The results are accurate but the reasons why are not. It will be updated soon.
+
 Cells can be nested into deep layers, and reduced down to a single changing value via Cell.switchC
 
 However, there's a potential gotcha to keep in mind when mixing different data types with Cells. Consider the following (copied from the unit test [here](https://github.com/SodiumFRP/sodium-typescript/blob/master/src/tests/unit/NestedLift.spec.ts)) 
