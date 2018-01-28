@@ -1,5 +1,3 @@
-# NOTE
-
 ## This article is currently incorrect. The results are accurate but the reasons why are not. It will be updated soon.
 
 Cells can be nested into deep layers, and reduced down to a single changing value via Cell.switchC
