@@ -2,4 +2,5 @@
 2. [Getting Started](https://github.com/SodiumFRP/sodium-typescript/wiki/Getting%20started)
 3. [Tutorial](https://github.com/SodiumFRP/sodium-typescript/wiki/Tutorial)
 4. [Sodium API](https://github.com/SodiumFRP/sodium-typescript/wiki/Sodium%20API)
-4. [Send without Listeners](https://github.com/SodiumFRP/sodium-typescript/wiki/Send-without-listeners)
+5. [Basic Memory Management](https://github.com/SodiumFRP/sodium-typescript/wiki/Basic-Memory-Management)
+6. [Send without Listeners](https://github.com/SodiumFRP/sodium-typescript/wiki/Send-without-listeners)
