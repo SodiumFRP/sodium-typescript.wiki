@@ -6,7 +6,7 @@ Consider the following code (where `c` means "Cell" and `s` is "Stream"):
 
 ```
 ccTopping = cFood.map(food => food.isPasta ? cPastaSauce : cSalt);
-cTopping = Cell.switchC(ccToping);
+cTopping = Cell.switchC(ccTopping);
 ```
 
 In that code sample, we return a Cell of various toppings depending on the type of food [1]. 
