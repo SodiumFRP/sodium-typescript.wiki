@@ -23,7 +23,7 @@ In other words, you call `lambdaN` where the first argument is the lambda itself
 
 [1] _Why store the toppings in a Cell as opposed to just a plain object? The reason is that we want the topping itself to be dynamic - for example, `cPastaSauce` itself might vary depending on some "spicyness" setting._
 
-[2] _Clearly cFood should be some sort of fish :P_
+[2] _Of course cFood should really be some sort of fish :P_
 
 
 # Unreachable Cells in switch
