@@ -1,4 +1,4 @@
-Sodium manages its own memory via a builtin system. This is rather unique for garbage-collected languages/runtimes like Typescript, and in some cases there may be a few requirements on the API side in order to help Sodium keep track of things.
+Sodium manages its own memory via a builtin system. This is rather unique for garbage-collected languages/runtimes like Typescript, and in some cases there are a few requirements on the API side in order to help Sodium keep track of things.
 
 ## Using FRP in lambdas (typescript only)
 
