@@ -5,7 +5,7 @@
 
 # Overview
 
-Sodium manages its own memory via a builtin system. This provides an approach that works generally across various implementations, although there are some language-dependant differences. The goal of this article is to explain all of this both for the user and the library developer.
+Sodium manages its own memory via a builtin system. This provides an approach that works generally across various implementations, although there are some language-dependant differences. The goal of this article is to explain the similarities and differences, both for the end-user and the library developer.
 
 There are two basic models of memory management:
 
