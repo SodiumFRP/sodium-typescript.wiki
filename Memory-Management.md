@@ -1,12 +1,20 @@
 # Table of Contents
-1. [Usage](#usage)
-2. [Internals](#internals)
+* [Overview](#overview)
+* [Usage](#usage)
+* [Internals](#internals)
+
+# Overview
+
+Sodium manages its own memory via a builtin system. This provides an approach that works generally across various implementations, although there are some language-dependant differences. The goal of this article is to explain all of this both for the user and the library developer.
+
+There are two basic models of memory management:
+
+1. Finalizer-based used in languages with finalizers: e.g. Java/C#
+2. Dependency tracking in other languages: e.g. Typescript/C++ (though the C++ version needs work)
 
 # Usage
 
-Sodium manages its own memory via a builtin system. This is rather unique for garbage-collected languages/runtimes like Typescript, and in some cases there are a few requirements on the API side in order to help Sodium keep track of things.
-
-## FRP in lambdas (typescript only)
+## Lambdas in dependency tracked languages
 
 Consider the following code (where `c` means "Cell" and `s` is "Stream"):
 
@@ -33,12 +41,7 @@ In other words, you call `lambdaN` where the first argument is the lambda itself
 
 # Internals
 
-There are two basic models of memory management:
-
-1. Finalizer-based used in languages with finalizers: Java/C#
-2. Dependency tracking in other languages: Typescript/C++ (though the C++ version needs work)
-
-BOTH implementations work this way:
+BOTH the finalizer and dependency-tracked implementations work this way:
 
 * A listener that is requested will keep the object alive until it is explicitly disposed. If it's discarded, the object is still kept alive.
 * The chain of dependencies for an object is also kept alive. If m = s.Map(... then m depends on s. So, while m is alive, s is kept alive.
